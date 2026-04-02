@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SimCoach — The Ice Report</title>
+<style>
+:root{
+  --bg:#0d0d0f;--sf:#161618;--sf2:#1e1e21;--sf3:#252528;
+  --bd:#2a2a2e;--gd:#d4a017;--gl:#f0bc3a;--gdim:rgba(212,160,23,.14);
+  --tx:#f0f0f0;--td:#666;--tm:#999;
+  --gn:#22c55e;--rd:#ef4444;--cy:#00c8ff;--am:#f59e0b;
+  --rad:12px;--fn:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:14px;padding-bottom:80px;}
+/* HEADER */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111113;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:200;}
+.logo{display:flex;align-items:center;gap:9px;}
+.lb{width:36px;height:36px;background:linear-gradient(135deg,#d4a017,#8b6914);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;color:#000;}
+.ln{font-weight:800;font-size:15px;letter-spacing:.8px;}
+.hr{display:flex;align-items:center;gap:8px;}
+.lv{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--gn);font-weight:700;}
+.lv::before{content:'';width:7px;height:7px;background:var(--gn);border-radius:50%;animation:pu 2s infinite;}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}
+.rb{background:var(--sf2);border:1px solid var(--bd);border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;}
+/* SCOREBOARD */
+.sb{background:#111113;border-bottom:1px solid var(--bd);}
+.sbh{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 6px;}
+.sbt{font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;display:flex;align-items:center;gap:6px;}
+.sbd{width:6px;height:6px;border-radius:50%;background:var(--gn);animation:pu 2s infinite;}
+.sbs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none;}
+.sbs::-webkit-scrollbar{display:none;}
+.sg{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;min-width:150px;flex-shrink:0;position:relative;}
+.sg.hp{border-color:rgba(212,160,23,.5);}
+.sg.fin{opacity:.75;}
+.ss{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.ss.lv{color:var(--gn);}
+.ss.fn{color:var(--td);}
+.ss.pr{color:var(--cy);}
+.str{display:flex;flex-direction:column;gap:5px;}
+.sr{display:flex;align-items:center;justify-content:space-between;}
+.si{display:flex;align-items:center;gap:6px;}
+.sc{font-size:16px;font-weight:900;}
+<style>
+:root {
+  --gd: #f7c873;
+  --gl: #f7c873;
+  --sf: #181a1b;
+  --td: #b7b7b7;
+  --tm: #7ecfff;
+  --gn: #7fff7e;
+}
+body {
+  background: #101214;
+  color: #fff;
+  font-family: 'Inter', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+.sec {
+  margin: 28px 0 0 0;
+  padding: 0 0 18px 0;
+  border-radius: 18px;
+  background: var(--sf);
+  box-shadow: 0 2px 12px 0 #0002;
+  transition: box-shadow 0.2s;
+}
+.st {
+  font-size: 17px;
+  font-weight: 900;
+  padding: 18px 18px 0 18px;
+  color: var(--gd);
+  letter-spacing: 0.01em;
+  position:sticky;
+  top:0;
+  background:var(--sf);
+  z-index:10;
+}
+.pc {
+  padding: 14px 18px 0 18px;
+}
+.pn {
+  font-size: 16px;
+  font-weight: 900;
+  margin: 8px 0 6px 0;
+}
+.pm {
+  font-size: 12px;
+  color: var(--tm);
+  margin-bottom: 8px;
+}
+/* Swipeable sections for mobile */
+.swipe-section {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  gap: 16px;
+  padding: 0 10px 10px 10px;
+}
+.swipe-card {
+  min-width: 260px;
+  max-width: 90vw;
+  background: var(--sf);
+  border-radius: 14px;
+  box-shadow: 0 2px 12px 0 #0002;
+  flex: 0 0 auto;
+  padding: 14px 12px;
+  margin-bottom: 8px;
+}
+/* Larger touch targets */
+button, .btn, .swipe-card {
+  min-height: 44px;
+}
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+  .sec {
+    margin: 18px 0 0 0;
+    border-radius: 14px;
+    box-shadow: 0 1px 6px 0 #0002;
+  }
+  .st {
+    font-size: 15px;
+    padding: 14px 14px 0 14px;
+  }
+  .pc {
+    padding: 10px 14px 0 14px;
+  }
+  .swipe-card {
+    min-width: 80vw;
+    max-width: 98vw;
+    padding: 12px 8px;
+  }
+}
+</style>
+.cleg{display:flex;gap:14px;margin-top:12px;}
+.cl{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--td);}
+.cs{width:10px;height:10px;border-radius:2px;}
+/* MI */
+.mit{width:100%;border-collapse:collapse;}
+.mit td{padding:13px 14px;border-bottom:1px solid var(--bd);font-size:13px;}
+.mit tr:last-child td{border-bottom:none;}
+.mir{text-align:right;font-weight:600;}
+.mip{text-align:right;font-weight:800;color:var(--cy);font-size:15px;}
+/* PICK CARDS */
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin-bottom:10px;overflow:hidden;}
+.pc.ft{border-color:var(--gd);}
+.pn{font-size:21px;font-weight:900;margin-bottom:12px;}
+.p4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin-bottom:10px;}
+.ps{text-align:center;background:var(--sf2);border-radius:8px;padding:8px 4px;}
+.psv{font-size:14px;font-weight:800;color:var(--gl);}
+.psv.w{color:var(--tx);}
+.psl{font-size:9px;color:var(--td);text-transform:uppercase;letter-spacing:.6px;margin-top:3px;}
+.pm{font-size:11px;color:var(--td);margin-bottom:8px;}
+.pb2{border-left:3px solid var(--gd);border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;color:var(--tm);line-height:1.6;background:var(--sf2);}
+/* RESULT BADGE */
+.rbg{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800;margin-bottom:10px;}
+.rbw{background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.3);}
+.rbl{background:rgba(239,68,68,.1);color:#ef4444;border:1px solid rgba(239,68,68,.25);}
+.rbp{background:rgba(245,158,11,.1);color:#f59e0b;border:1px solid rgba(245,158,11,.25);}
+.rbn{background:var(--sf2);color:var(--td);border:1px solid var(--bd);}
+/* CONF METER */
+.cm{margin:8px 0 10px;}
+.cmt{height:5px;background:var(--sf3);border-radius:3px;overflow:hidden;}
+.cmf{height:100%;border-radius:3px;}
+.cmr{display:flex;justify-content:space-between;margin-top:4px;}
+.cml{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.6px;}
+.cmv{font-size:10px;font-weight:800;}
+/* MATCHUP HEADER */
+.mu{margin-bottom:12px;}
+.mug{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin-bottom:7px;}
+.mat{font-size:11px;color:var(--td);font-weight:700;}
+.mn{font-size:13px;font-weight:800;}
+.ms{font-size:10px;color:var(--td);}
+.mgb{height:3px;border-radius:3px;}
+/* FILTER */
+.fi{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:11px 14px;color:var(--tx);font-size:13px;outline:none;margin-bottom:14px;}
+.fi:focus{border-color:var(--gd);}
+.fi::placeholder{color:var(--td);}
+.ttabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.tt{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:transparent;color:var(--td);}
+.tt.ac{background:var(--gd);color:#000;border-color:var(--gd);}
+.rg{border:1px solid var(--bd);border-radius:var(--rad);overflow:hidden;margin-bottom:16px;}
+.rgh{display:flex;justify-content:space-between;align-items:center;background:var(--sf2);padding:11px 14px;font-size:13px;font-weight:700;}
+.rgm{font-size:11px;color:var(--td);}
+.rp{padding:14px;border-top:1px solid var(--bd);}
+.rph{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.tb{padding:3px 9px;border-radius:4px;font-size:10px;font-weight:800;}
+.t1{background:#d4a017;color:#000;}
+.t2{background:#7a5c10;color:#fff;}
+.rpn{font-size:15px;font-weight:800;flex:1;margin-left:8px;}
+.pl{font-size:11px;font-weight:700;color:var(--gd);cursor:pointer;white-space:nowrap;}
+.rps{font-size:11px;color:var(--td);margin-bottom:8px;}
+.lb2{background:rgba(212,160,23,.07);border:1px solid rgba(212,160,23,.25);border-radius:var(--rad);padding:11px 14px;margin-bottom:12px;}
+.lbt{font-size:11px;font-weight:700;color:var(--gd);text-transform:uppercase;letter-spacing:.9px;}
+.lbd{font-size:11px;color:var(--td);margin-top:3px;line-height:1.5;}
+.lgh{display:flex;justify-content:space-between;align-items:center;background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rad) var(--rad) 0 0;padding:11px 14px;font-size:13px;font-weight:700;}
+.lgm{font-size:11px;color:var(--td);}
+.li{background:var(--sf);border:1px solid var(--bd);border-top:none;padding:14px;}
+.li:last-child{border-radius:0 0 var(--rad) var(--rad);}
+.nr{display:flex;align-items:center;gap:5px;font-size:11px;color:#c8860a;margin-top:10px;padding:6px 8px;background:rgba(212,160,23,.07);border-radius:6px;}
+.nr::before{content:'⚠';}
+/* NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#111113;border-top:1px solid var(--bd);display:flex;justify-content:center;z-index:200;}
+.ni{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;padding:10px 0 8px;font-size:11px;color:var(--td);cursor:pointer;gap:4px;}
+.ni.ac{color:var(--gd);border-top:2px solid var(--gd);}
+.nbg{background:var(--gd);color:#000;border-radius:10px;padding:1px 6px;font-size:9px;font-weight:800;margin-left:3px;}
+.fab{position:fixed;bottom:74px;right:16px;background:linear-gradient(135deg,#d4a017,#8b6914);color:#000;font-weight:800;font-size:13px;border:none;border-radius:24px;padding:12px 18px;cursor:pointer;z-index:199;box-shadow:0 4px 20px rgba(212,160,23,.45);display:flex;align-items:center;gap:6px;}
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:500;display:none;flex-direction:column;}
+.mo.op{display:flex;}
+.mi2{background:var(--bg);flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#111113;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.mt{font-size:18px;font-weight:900;}
+.msb{font-size:11px;color:var(--td);margin-top:2px;}
+.mc{background:var(--sf2);border:1px solid var(--bd);color:var(--tx);border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;}
+.mb{flex:1;overflow-y:auto;padding:16px;}
+.sf{width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:11px 14px;color:var(--tx);font-size:13px;outline:none;margin-bottom:14px;}
+.sf:focus{border-color:var(--gd);}
+.sf::placeholder{color:var(--td);}
+/* SOG CARDS */
+.sk{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rad);margin-bottom:8px;overflow:hidden;}
+.ska{height:3px;}
+.skb{padding:12px 14px;}
+.sko{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.skr{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;border:2px solid;}
+.skn{font-size:16px;font-weight:900;}
+.skt{font-size:11px;font-weight:600;margin-top:2px;}
+.ske{font-size:20px;font-weight:900;text-align:right;}
+.skl{display:inline-flex;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:10px;border:1px solid;}
+.ss2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;margin-bottom:8px;}
+.ss2c{text-align:center;background:var(--sf2);border-radius:7px;padding:7px 4px;}
+.ss2v{font-size:13px;font-weight:800;color:var(--gl);}
+.ss2v.w{color:var(--tx);}
+.ss2l{font-size:8px;color:var(--td);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.scw{height:4px;background:var(--bd);border-radius:3px;margin:8px 0;}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;}
+.sumc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rad);padding:12px;text-align:center;}
+.sumv{font-size:19px;font-weight:900;color:var(--gl);}
+.suml{font-size:10px;color:var(--td);text-transform:uppercase;letter-spacing:.7px;margin-top:3px;}
+</style>
+</head>
+<body>
+<script>
+/* ══ NHL TEAMS ══ */
+const NHL={
+  ANA:{name:"Anaheim Ducks",p:"#FC4C02",s:"#B9975B"},
+  ARI:{name:"Arizona Coyotes",p:"#8C2633",s:"#E2D6B5"},
+  BOS:{name:"Boston Bruins",p:"#FFB81C",s:"#000000"},
+  BUF:{name:"Buffalo Sabres",p:"#003087",s:"#FCB514"},
+  CAR:{name:"Carolina Hurricanes",p:"#CC0000",s:"#FFFFFF"},
+  CBJ:{name:"Columbus Blue Jackets",p:"#002654",s:"#CE1126"},
+  CGY:{name:"Calgary Flames",p:"#C8102E",s:"#F1BE48"},
+  CHI:{name:"Chicago Blackhawks",p:"#CF0A2C",s:"#FFB81C"},
+  COL:{name:"Colorado Avalanche",p:"#6F263D",s:"#236192"},
+  DAL:{name:"Dallas Stars",p:"#006847",s:"#FFFFFF"},
+  DET:{name:"Detroit Red Wings",p:"#CE1126",s:"#FFFFFF"},
+  EDM:{name:"Edmonton Oilers",p:"#FF4C00",s:"#041E42"},
+  FLA:{name:"Florida Panthers",p:"#041E42",s:"#C8102E"},
+  LAK:{name:"Los Angeles Kings",p:"#111111",s:"#A2AAAD"},
+  MIN:{name:"Minnesota Wild",p:"#154734",s:"#A6192E"},
+  MTL:{name:"Montreal Canadiens",p:"#AF1E2D",s:"#192168"},
+  NJD:{name:"New Jersey Devils",p:"#CE1126",s:"#000000"},
+  NSH:{name:"Nashville Predators",p:"#FFB81C",s:"#041E42"},
+  NYI:{name:"New York Islanders",p:"#00539B",s:"#F47D30"},
+  NYR:{name:"New York Rangers",p:"#0038A8",s:"#CE1126"},
+  OTT:{name:"Ottawa Senators",p:"#C52032",s:"#C69214"},
+  PHI:{name:"Philadelphia Flyers",p:"#F74902",s:"#000000"},
+  PIT:{name:"Pittsburgh Penguins",p:"#000000",s:"#FCB514"},
+  SEA:{name:"Seattle Kraken",p:"#001628",s:"#99D9D9"},
+  SJS:{name:"San Jose Sharks",p:"#006D75",s:"#EA7200"},
+  STL:{name:"St. Louis Blues",p:"#002F87",s:"#FCB514"},
+  TBL:{name:"Tampa Bay Lightning",p:"#002868",s:"#FFFFFF"},
+  TOR:{name:"Toronto Maple Leafs",p:"#003E7E",s:"#FFFFFF"},
+  UTA:{name:"Utah Hockey Club",p:"#001628",s:"#69B3E7"},
+  VAN:{name:"Vancouver Canucks",p:"#00205B",s:"#00843D"},
+  VGK:{name:"Vegas Golden Knights",p:"#B4975A",s:"#333F48"},
+  WSH:{name:"Washington Capitals",p:"#041E42",s:"#C8102E"},
+  WPG:{name:"Winnipeg Jets",p:"#041E42",s:"#AC162C"}
+};
+
+/* ══ LOGO FUNCTION — uses encodeURIComponent (100% reliable, no btoa) ══ */
+function logo(code,size=44){
+  const t=NHL[code]||{p:'#333',s:'#fff',name:code};
+  const p=t.p,s=t.s;
+  const designs={
+    /* ── COMPLETED BATCH 1–4 (DO NOT CHANGE) ── */
+    TOR:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L54 18 L62 12 L58 24 L68 18 L62 30 L76 26 L68 36 L84 36 L74 44 L88 48 L76 52 L82 62 L68 58 L70 70 L60 64 L58 74 L52 68 L54 80 L50 76 L46 80 L48 68 L42 74 L40 64 L30 70 L32 58 L18 62 L24 52 L12 48 L26 44 L16 36 L32 36 L24 26 L38 30 L32 18 L42 24 L38 12 L46 18 Z" fill="#003E7E"/><path d="M44 80 Q46 88 48 92 Q50 96 52 92 Q54 88 56 80" fill="#003E7E"/><line x1="50" y1="20" x2="50" y2="74" stroke="#fff" stroke-width="1.4" opacity="0.5"/><line x1="50" y1="42" x2="34" y2="56" stroke="#fff" stroke-width="1.1" opacity="0.4"/><line x1="50" y1="42" x2="66" y2="56" stroke="#fff" stroke-width="1.1" opacity="0.4"/><line x1="50" y1="30" x2="38" y2="42" stroke="#fff" stroke-width="0.9" opacity="0.3"/><line x1="50" y1="30" x2="62" y2="42" stroke="#fff" stroke-width="0.9" opacity="0.3"/><text x="50" y="53" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#fff" letter-spacing="0.3">TORONTO</text><text x="50" y="63" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="9.5" fill="#fff" letter-spacing="0.3">MAPLE</text><text x="50" y="72" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="9.5" fill="#fff" letter-spacing="0.3">LEAFS</text></svg>`,
+    BOS:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#FFB81C"/><circle cx="50" cy="50" r="42" fill="#000"/><path d="M50 50 L14 29 A42 42 0 0 1 50 8 Z" fill="#fff"/><path d="M50 50 L86 29 A42 42 0 0 1 86 71 Z" fill="#fff"/><path d="M50 50 L50 92 A42 42 0 0 1 14 71 Z" fill="#fff"/><line x1="50" y1="8" x2="50" y2="92" stroke="#FFB81C" stroke-width="7"/><line x1="14" y1="29" x2="86" y2="71" stroke="#FFB81C" stroke-width="7"/><line x1="86" y1="29" x2="14" y2="71" stroke="#FFB81C" stroke-width="7"/><circle cx="50" cy="50" r="23" fill="#000"/><text x="50" y="61" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="30" fill="#FFB81C">B</text></svg>`,
+    MTL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#fff"/><path d="M82 20 A44 44 0 1 0 82 80" stroke="#192168" stroke-width="22" fill="none"/><path d="M82 20 A44 44 0 1 0 82 80" stroke="#AF1E2D" stroke-width="14" fill="none"/><ellipse cx="46" cy="50" rx="22" ry="26" fill="#fff"/><rect x="35" y="32" width="8" height="36" fill="#192168"/><rect x="51" y="32" width="8" height="36" fill="#192168"/><rect x="35" y="45" width="24" height="9" fill="#192168"/></svg>`,
+    OTT:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 88 Q4 64 8 40 Q16 16 34 8 Q56 0 72 14 Q86 28 84 50 Q80 70 62 78 Q40 84 28 72 L32 66 Q46 76 60 68 Q74 58 76 46 Q78 28 62 18 Q46 8 30 14 Q14 24 10 48 Q6 70 22 88Z" fill="#111"/><path d="M22 84 Q10 62 12 40 Q18 18 36 10 Q56 2 70 16 Q82 30 80 50 Q76 68 60 76 Q40 82 28 70 L32 64 Q46 74 58 66 Q70 56 72 44 Q74 26 60 16 Q46 6 30 14 Q16 26 12 50 Q8 70 24 84Z" fill="#C52032"/><circle cx="74" cy="58" r="26" fill="#C69214"/><circle cx="74" cy="58" r="21" fill="#111"/><path d="M62 50 Q64 42 72 40 Q80 38 84 44 Q84 52 80 56 Q74 60 68 58 Q62 56 62 50Z" fill="#C69214"/><path d="M60 55 Q60 64 64 69 Q68 72 72 70 Q78 68 80 62 Q78 55 72 53 Q66 51 60 55Z" fill="#fff"/><circle cx="71" cy="59" r="2" fill="#111"/></svg>`,
+    BUF:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#FCB514"/><circle cx="50" cy="50" r="43" fill="#003087"/><path d="M16 46 Q18 30 30 25 Q42 20 54 24 Q64 28 70 38 Q76 48 70 56 Q76 58 76 66 Q76 74 66 76 Q54 79 42 76 Q30 72 22 64 Q14 56 16 46Z" fill="#fff"/><path d="M56 24 Q66 18 74 24 Q82 30 82 40 Q82 50 74 54 Q66 58 58 54 Q52 50 52 40 Q52 28 56 24Z" fill="#fff"/><line x1="16" y1="82" x2="84" y2="24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="84" y1="82" x2="16" y2="24" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M22 80 Q17 87 23 91 Q29 87 27 80" fill="#FCB514"/><path d="M78 80 Q83 87 77 91 Q71 87 73 80" fill="#FCB514"/></svg>`,
+    DET:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M36 52 Q42 28 54 16 Q64 6 76 8 Q90 12 96 24 Q86 30 76 30 Q66 32 64 38 Q78 32 84 42 Q72 44 64 46 Q76 44 78 54 Q68 52 60 56 Q68 54 68 64 Q58 60 52 68 Q56 64 54 74 Q44 68 36 52Z" fill="#CE1126"/><path d="M54 18 Q68 12 82 16 Q90 20 94 28" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 28 Q68 22 80 26 Q86 30 88 38" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M58 38 Q68 34 78 40 Q82 46 80 54" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M58 50 Q66 48 74 54 Q75 60 72 66" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="26" cy="60" r="24" fill="#CE1126"/><circle cx="26" cy="60" r="18" fill="#fff"/><circle cx="26" cy="60" r="12" fill="#CE1126"/><line x1="26" y1="48" x2="26" y2="72" stroke="#fff" stroke-width="2"/><line x1="14" y1="53" x2="38" y2="67" stroke="#fff" stroke-width="2"/><line x1="14" y1="67" x2="38" y2="53" stroke="#fff" stroke-width="2"/><line x1="8" y1="60" x2="44" y2="60" stroke="#fff" stroke-width="2"/><line x1="17" y1="49" x2="35" y2="71" stroke="#fff" stroke-width="1.5"/><line x1="35" y1="49" x2="17" y2="71" stroke="#fff" stroke-width="1.5"/><circle cx="26" cy="60" r="5" fill="#fff"/><circle cx="26" cy="60" r="3" fill="#CE1126"/></svg>`,
+    FLA:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M8 6 L92 6 L92 64 L50 96 L8 64 Z" fill="#C8A96E"/><path d="M13 11 L87 11 L87 62 L50 91 L13 62 Z" fill="#041E42"/><rect x="13" y="11" width="74" height="24" fill="#C8102E"/><text x="50" y="29" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="15" fill="#fff">FLORIDA</text><path d="M28 44 Q26 56 30 66 Q36 76 46 78 Q58 80 66 72 Q74 64 72 54 Q70 44 62 38 Q54 32 44 34 Q32 36 28 44Z" fill="#C8A96E"/><path d="M30 63 Q35 73 44 76 Q51 77 52 72 Q48 66 43 62 Q37 60 30 63Z" fill="#fff"/><ellipse cx="56" cy="46" rx="4" ry="3" fill="#C8102E"/><path d="M63 36 Q68 31 70 37 Q68 41 64 41Z" fill="#C8A96E"/></svg>`,
+    TBL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 10 Q70 10 83 24 Q96 38 94 58 Q92 76 78 86 Q64 96 46 94 Q28 92 16 78 Q4 64 6 44 Q8 26 22 16 Q34 8 50 10Z" fill="none" stroke="#002868" stroke-width="12"/><polygon points="60,6 32,56 50,56 28,96 72,42 52,42 74,6" fill="#002868"/><polygon points="34,54 42,44 39,57" fill="#c8c8c8"/><polygon points="70,44 62,54 65,41" fill="#c8c8c8"/></svg>`,
+    CAR:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="48" ry="34" fill="#ccc"/><ellipse cx="50" cy="50" rx="44" ry="30" fill="#111"/><ellipse cx="54" cy="50" rx="34" ry="22" fill="#fff"/><ellipse cx="58" cy="50" rx="26" ry="16" fill="#CC0000"/><ellipse cx="54" cy="50" rx="17" ry="11" fill="#111"/><ellipse cx="52" cy="50" rx="11" ry="7" fill="#CC0000"/><ellipse cx="51" cy="50" rx="5" ry="3" fill="#111"/><path d="M18 36 Q32 24 52 24 Q67 24 77 33" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 58 Q18 44 30 40" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
+    CBJ:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L58 28 L82 22 L68 46 L80 68 L57 64 L54 92 L50 78 L46 92 L43 64 L20 68 L32 46 L18 22 L42 28 Z" fill="#aaa"/><path d="M50 8 L57 26 L78 21 L65 44 L76 65 L56 61 L53 88 L50 74 L47 88 L44 61 L24 65 L35 44 L22 21 L43 26 Z" fill="#002654"/><path d="M34 46 Q22 36 24 22 Q32 14 44 18 Q40 28 38 38 Q36 48 38 58 Q28 54 34 46Z" fill="#CE1126"/><path d="M36 42 Q26 36 27 24 Q34 17 44 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M37 54 Q27 50 26 40 Q25 30 33 24" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="50 22 54 38 70 38 58 47 63 63 50 54 37 63 42 47 30 38 46 38" fill="#A4B8D5"/><circle cx="68" cy="52" r="5" fill="none" stroke="#CE1126" stroke-width="2.5"/><circle cx="66" cy="44" r="1.5" fill="#fff"/><circle cx="72" cy="50" r="1.5" fill="#fff"/><circle cx="70" cy="57" r="1.5" fill="#fff"/></svg>`,
+    NJD:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#111"/><circle cx="50" cy="50" r="42" fill="#fff"/><path d="M26 72 L26 34 Q26 22 34 16 Q42 10 46 18 Q42 24 40 34 L40 52 L60 30 Q66 20 70 16 Q76 14 78 20 Q78 26 76 34 L74 66 Q72 78 66 84 Q60 90 56 84 Q60 76 62 66 L62 44 L42 68 Q38 78 34 82 Q26 86 24 78 Q22 74 26 72Z" fill="#CE1126"/><path d="M44 18 Q48 8 52 18 Q50 10 50 6 Q48 10 44 18Z" fill="#fff"/><path d="M66 84 Q62 92 56 94 Q52 96 50 92 Q54 88 58 84" fill="#CE1126"/><path d="M56 94 Q54 100 50 100 Q48 96 52 94Z" fill="#CE1126"/></svg>`,
+    NYI:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#fff"/><circle cx="50" cy="50" r="46" fill="#F47D30"/><circle cx="50" cy="50" r="40" fill="#00539B"/><text x="50" y="48" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="30" fill="#fff">NY</text><path d="M14 62 Q22 56 32 58 Q44 60 56 56 Q66 54 74 56 Q82 58 88 62 Q80 66 70 64 Q60 62 50 65 Q38 68 28 66 Q18 64 14 62Z" fill="#F47D30"/><line x1="62" y1="40" x2="78" y2="74" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="70" y1="70" x2="84" y2="70" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="70" r="5" fill="#F47D30"/><text x="50" y="86" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#F47D30">ISLANDERS</text></svg>`,
+    NYR:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M8 8 L92 8 L92 72 Q92 90 50 100 Q8 90 8 72 Z" fill="#fff"/><path d="M12 12 L88 12 L88 70 Q88 86 50 96 Q12 86 12 70 Z" fill="#0038A8"/><polygon points="60 12 88 12 88 52" fill="#CE1126"/><path d="M12 44 L12 70 Q12 86 50 96 Q88 86 88 70 L88 52 Z" fill="#fff"/><text x="46" y="26" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="#fff">NEW YORK</text><line x1="14" y1="32" x2="86" y2="32" stroke="#fff" stroke-width="2.5"/><text x="55" y="66" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="#0038A8" transform="rotate(-33 55 60)">RANGERS</text></svg>`,
+    PHI:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10 34 Q6 24 12 16 Q20 8 34 10 Q46 10 54 16 Q70 12 80 22 Q92 34 90 50 Q88 66 74 74 Q62 80 50 78 L48 88 Q46 96 38 96 Q28 96 26 88 Q28 80 30 74 Q16 68 10 56 Q6 46 10 34Z" fill="#fff"/><path d="M14 36 Q10 26 16 18 Q24 10 36 12 Q46 12 54 18 Q70 14 80 24 Q90 36 88 50 Q86 64 72 72 Q62 78 50 76 L48 86 Q46 94 40 94 Q30 94 28 86 Q30 78 32 72 Q18 66 12 54 Q8 44 14 36Z" fill="#111"/><circle cx="66" cy="48" r="19" fill="#fff"/><circle cx="66" cy="48" r="13" fill="#F74902"/><circle cx="66" cy="48" r="7" fill="#111"/><rect x="14" y="44" width="28" height="7" rx="2" fill="#fff"/><rect x="20" y="58" width="20" height="7" rx="2" fill="#fff"/></svg>`,
+    PIT:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,97 1,7 99,7" fill="#fff"/><polygon points="50,91 7,11 93,11" fill="#FCB514"/><ellipse cx="50" cy="52" rx="18" ry="24" fill="#000"/><ellipse cx="50" cy="56" rx="11" ry="16" fill="#fff"/><circle cx="50" cy="28" r="13" fill="#000"/><ellipse cx="48" cy="28" rx="8" ry="7" fill="#fff"/><path d="M40 28 Q36 32 40 36 L46 32 Z" fill="#FCB514"/><circle cx="44" cy="25" r="2" fill="#111"/><line x1="58" y1="42" x2="84" y2="26" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="42" x2="46" y2="74" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="36" y1="74" x2="52" y2="74" stroke="#000" stroke-width="5" stroke-linecap="round"/></svg>`,
+    WSH:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="26,10 27.5,15.5 33,15.5 28.5,19 30,24.5 26,21.5 22,24.5 23.5,19 19,15.5 24.5,15.5" fill="#C8102E"/><polygon points="50,10 51.5,15.5 57,15.5 52.5,19 54,24.5 50,21.5 46,24.5 47.5,19 43,15.5 48.5,15.5" fill="#C8102E"/><polygon points="74,10 75.5,15.5 81,15.5 76.5,19 78,24.5 74,21.5 70,24.5 71.5,19 67,15.5 72.5,15.5" fill="#C8102E"/><text x="50" y="36" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10.5" fill="#C8102E" font-style="italic" letter-spacing="0.8">WASHINGTON</text><text x="49" y="63" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="23" fill="#fff" font-style="italic">capitals</text><text x="50" y="62" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="23" fill="#041E42" font-style="italic">capitals</text><rect x="59.5" y="41" width="4.5" height="26" rx="2" fill="#fff"/><rect x="60" y="42" width="3.5" height="24" rx="1.5" fill="#041E42"/><path d="M62 66 Q63 72 69 73 Q73 73 73 70 Q73 68 69 68 Q65 68 63 66 Z" fill="#041E42"/><path d="M62 66 Q63 73 69 75 Q75 75 75 71 Q75 68 70 68" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="70" cy="74" rx="5" ry="2.5" fill="#C8102E"/></svg>`,
+    CHI:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M44 10 Q58 5 70 13 Q80 22 82 38 Q84 52 78 64 Q72 74 64 70 Q57 67 56 57 Q58 46 52 34 Q46 22 44 10Z" fill="#000"/><path d="M46 12 Q58 7 69 15 Q78 24 80 39 Q82 52 76 63 Q71 71 64 68" fill="none" stroke="#FFB81C" stroke-width="2.5"/><path d="M8 40 Q8 55 14 65 Q20 77 32 83 Q44 89 54 84 Q64 79 68 67 Q72 55 68 44 Q64 33 54 26 Q42 20 30 24 Q16 28 8 40Z" fill="#C8922A"/><ellipse cx="30" cy="44" rx="4" ry="3.5" fill="#111"/><ellipse cx="26" cy="58" rx="6" ry="5" fill="#AA0000"/><path d="M22 50 Q30 47 36 52" stroke="#AA0000" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 49 Q30 46 36 50" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M72 38 L88 16 Q91 9 87 7 Q81 5 74 17 Z" fill="#CC0000"/><line x1="72" y1="38" x2="86" y2="12" stroke="#006400" stroke-width="5"/><path d="M76 50 L93 30 Q96 23 92 21 Q86 19 80 31 Z" fill="#FFB81C"/><line x1="76" y1="50" x2="92" y2="24" stroke="#006400" stroke-width="5"/><path d="M78 62 L95 46 Q98 39 94 37 Q88 35 82 46 Z" fill="#FC4C02"/><line x1="78" y1="62" x2="94" y2="40" stroke="#FFB81C" stroke-width="1.5"/></svg>`,
+    COL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 8 L94 94 L6 94 Z" fill="#aaa" opacity="0.4"/><path d="M28 28 Q14 40 10 56 Q6 74 20 86 Q34 98 54 96 Q74 94 87 80 Q100 64 96 48 Q92 32 80 26" fill="none" stroke="#236192" stroke-width="14" stroke-linecap="round"/><polygon points="50 10 90 92 10 92" fill="#6F263D"/><polygon points="50 36 72 82 28 82" fill="#fff"/><rect x="35" y="62" width="30" height="10" fill="#6F263D"/><path d="M22 86 Q38 70 50 54 Q60 42 72 36 Q80 32 84 38 Q88 46 82 56 Q74 66 62 70" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M30 90 Q44 76 56 62 Q64 52 72 46" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/><ellipse cx="82" cy="86" rx="9" ry="5" fill="#111"/><line x1="73" y1="86" x2="91" y2="86" stroke="#555" stroke-width="1.5"/></svg>`,
+    DAL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50,3 62,34 95,36 69,56 78,88 50,70 22,88 31,56 5,36 38,34" fill="#006847"/><polygon points="50,10 60,36 88,38 66,55 73,82 50,67 27,82 34,55 12,38 40,36" fill="#111"/><text x="53" y="64" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="44" fill="#8F8F8C">D</text><text x="50" y="62" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="44" fill="#fff">D</text></svg>`,
+    MIN:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10 54 Q8 34 22 22 Q36 8 56 8 Q74 8 86 22 Q98 36 96 56 Q92 76 76 88 Q60 100 44 96 Q24 90 14 74 Q8 66 10 54Z" fill="#DDCBA4"/><path d="M14 54 Q12 36 26 24 Q40 12 58 12 Q74 12 84 26 Q94 40 92 58 Q88 76 72 86 Q58 96 44 92 Q26 86 18 72 Q12 62 14 54Z" fill="#154734"/><path d="M14 50 Q20 42 34 40 Q54 38 72 44 Q86 50 88 60 Q80 72 64 74 Q48 76 32 68 Q16 62 14 50Z" fill="#A6192E"/><circle cx="70" cy="26" r="14" fill="#EAAA00"/><path d="M56 22 Q62 16 70 16 Q78 16 84 22 Q80 24 70 22 Q62 22 56 22Z" fill="#154734"/><circle cx="70" cy="28" r="8" fill="#EAAA00"/><polygon points="40,72 44,58 48,72" fill="#154734"/><polygon points="51,72 56,56 61,72" fill="#154734"/><polygon points="63,72 68,58 73,72" fill="#154734"/><path d="M22 50 Q34 44 48 46" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="22" cy="50" r="3" fill="#fff"/></svg>`,
+    NSH:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M6 52 Q4 30 18 18 Q32 6 50 8 Q68 8 82 20 Q96 32 96 52 Q96 72 82 84 Q70 94 54 94 Q42 96 30 88 Q22 94 14 88 Q4 80 4 66 Q4 58 6 52Z" fill="#041E42"/><path d="M10 52 Q8 32 22 22 Q34 12 50 12 Q66 12 78 24 Q90 36 90 52 Q90 70 78 80 Q68 90 52 90 Q42 92 32 84 Q26 90 18 84 Q10 78 10 66 Q8 58 10 52Z" fill="#FFB81C"/><path d="M30 72 Q34 82 44 88 Q52 92 56 86 Q50 78 46 70 Q40 64 36 62 Q32 64 30 72Z" fill="#fff"/><path d="M48 14 Q62 10 74 20 Q86 30 86 48 Q86 62 78 70 Q70 78 60 76 Q52 76 50 68 Q52 60 58 54 Q62 46 60 36 Q58 26 52 18 Q50 16 48 14Z" fill="#041E42"/><path d="M52 16 Q64 12 74 22 Q84 32 82 48 Q82 62 74 68 Q66 74 58 70 Q54 70 54 64 Q56 56 60 50 Q62 42 60 32 Q58 24 52 18Z" fill="#FFB81C"/><ellipse cx="70" cy="38" rx="6" ry="5" fill="#FFB81C"/><ellipse cx="70" cy="38" rx="3" ry="2.5" fill="#041E42"/><path d="M50 66 Q44 76 40 88 Q42 94 46 92 Q52 84 56 74 Q58 66 54 64Z" fill="#fff"/><path d="M52 68 Q46 78 42 88" fill="none" stroke="#041E42" stroke-width="2" stroke-linecap="round"/></svg>`,
+    /* ── BATCH 5 — FULLY TRACED & CLEANED ── */
+    STL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M26 76 Q20 66 22 54 Q24 42 32 34 L36 16 Q38 10 45 9 Q52 8 56 16 L58 20 Q68 17 78 22 Q90 30 92 44 Q94 56 86 66 L76 74 L68 80 L62 86 L57 80 L63 74 L71 68 Q80 60 80 48 Q80 36 70 28 Q62 22 52 24 L48 16 Q46 11 42 13 Q38 15 38 22 L36 42 Q28 50 26 62 Q24 70 30 76 Z" fill="#001E62"/><ellipse cx="29" cy="76" rx="16" ry="13" fill="#001E62"/><path d="M28 74 Q22 64 24 52 Q26 40 34 32 L38 14 Q40 8 46 8 Q53 7 57 15 L59 19 Q69 16 79 21 Q90 29 92 43 Q94 55 86 65 L75 73 L67 79 L60 85 L57 79 L63 73 L71 67 Q79 59 79 47 Q79 35 69 27 Q61 21 51 23 L47 15 Q45 10 41 12 Q37 14 37 21 L35 41 Q27 49 25 61 Q23 69 29 75 Z" fill="#FCB514"/><ellipse cx="29" cy="76" rx="14" ry="11" fill="#FCB514"/><path d="M30 72 Q25 63 27 52 Q29 41 36 34 L40 16 Q42 10 47 10 Q53 9 56 16 L58 20 Q67 18 77 23 Q87 31 89 44 Q91 55 83 64 L73 72 L66 78 L60 83 L58 78 L64 72 L71 66 Q78 59 77 47 Q77 35 68 28 Q60 22 51 24 L48 17 Q46 12 42 14 Q39 16 39 23 L37 42 Q30 50 28 62 Q26 70 31 74 Z" fill="#fff"/><ellipse cx="29" cy="76" rx="12" ry="9" fill="#fff"/><path d="M33 70 Q28 62 30 52 Q32 43 38 37 L42 20 Q44 15 47 15 Q51 14 53 20 L55 24 Q64 22 74 27 Q83 35 83 47 Q83 57 75 64 L67 70 L62 75 L60 71 L66 65 L72 59 Q78 53 77 44 Q76 34 68 27 Q61 22 52 24 L49 18 Q47 14 44 16 Q41 18 41 24 L39 43 Q33 50 31 61 Q29 69 34 73 Z" fill="#002F87"/><ellipse cx="29" cy="76" rx="10" ry="7.5" fill="#002F87"/><polygon points="88,42 96,36 92,50" fill="#FCB514"/><polygon points="84,55 92,50 87,63" fill="#FCB514"/><polygon points="76,65 84,60 79,72" fill="#FCB514"/><polygon points="67,73 74,68 70,78" fill="#FCB514"/><line x1="48" y1="32" x2="86" y2="32" stroke="#FCB514" stroke-width="2.8" stroke-linecap="round"/><line x1="46" y1="43" x2="81" y2="43" stroke="#FCB514" stroke-width="2.3" stroke-linecap="round"/><line x1="46" y1="53" x2="74" y2="53" stroke="#FCB514" stroke-width="2" stroke-linecap="round"/></svg>`,
+
+    TBL:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M84 32 Q92 50 86 68 Q78 84 62 90 Q46 96 30 88 Q14 80 8 64 Q2 48 10 32 Q18 16 34 10 Q50 4 66 10 Q78 16 84 30 Z" fill="none" stroke="#002868" stroke-width="13"/><path d="M80 68 Q86 54 84 38" fill="none" stroke="#f0f4f8" stroke-width="16"/><polygon points="65,5 33,55 52,55 28,97 72,43 51,43 73,5" fill="#002868"/></svg>`,
+
+    TOR:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 L53 16 L60 10 L57 20 L66 15 L61 26 L72 22 L65 31 L80 30 L72 38 L86 40 L75 46 L84 54 L72 51 L75 63 L64 57 L65 72 L56 65 L55 78 L50 72 L45 78 L44 65 L35 72 L36 57 L25 63 L28 51 L16 54 L25 46 L14 40 L28 38 L20 30 L35 31 L28 22 L39 26 L34 15 L43 20 L40 10 L47 16 Z" fill="#003E7E"/><path d="M47 78 Q48 88 50 93 Q52 88 53 78" fill="#003E7E"/><line x1="50" y1="18" x2="50" y2="70" stroke="#fff" stroke-width="1.6" opacity="0.5"/><line x1="50" y1="44" x2="33" y2="58" stroke="#fff" stroke-width="1.2" opacity="0.4"/><line x1="50" y1="44" x2="67" y2="58" stroke="#fff" stroke-width="1.2" opacity="0.4"/><line x1="50" y1="32" x2="37" y2="45" stroke="#fff" stroke-width="1" opacity="0.3"/><line x1="50" y1="32" x2="63" y2="45" stroke="#fff" stroke-width="1" opacity="0.3"/><text x="50" y="52" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10.5" fill="#fff">TORONTO</text><text x="50" y="63" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#fff">MAPLE</text><text x="50" y="73" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="10" fill="#fff">LEAFS</text></svg>`,
+
+    VAN:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M80 28 Q88 44 84 60 Q78 78 62 86 Q46 94 30 86 Q14 78 8 62 Q2 46 10 32 Q18 18 34 12 Q50 6 64 12 Q74 16 80 26 Z" fill="#97999B"/><path d="M78 30 Q86 46 82 60 Q76 76 60 84 Q44 92 30 84 Q16 76 10 62 Q4 48 12 34 Q20 20 36 14 Q52 8 64 14 Q74 18 78 28 Z" fill="#00205B"/><path d="M74 32 Q80 46 76 60 Q70 74 56 80 Q42 86 30 78 Q18 70 14 56 Q10 42 18 30 Q26 18 40 14 Q54 10 64 16 Q72 20 74 30 Z" fill="#fff"/><path d="M70 36 Q76 50 72 62 Q66 74 52 78 Q40 82 30 74 Q20 66 18 52 Q16 40 24 30 Q32 20 46 18 Q58 14 66 22 Q70 28 70 36 Z" fill="#00205B"/><path d="M64 14 Q76 10 84 20 Q90 30 88 44 Q84 56 74 60 Q64 64 56 58 Q48 52 48 40 Q48 28 56 20 Q60 15 64 14 Z" fill="#00205B"/><ellipse cx="78" cy="28" rx="8" ry="5.5" fill="#fff" transform="rotate(-25 78 28)"/><circle cx="78" cy="27" r="2.8" fill="#00205B"/><line x1="74" y1="38" x2="90" y2="38" stroke="#fff" stroke-width="1.3"/><line x1="74" y1="42" x2="90" y2="42" stroke="#fff" stroke-width="1.3"/><path d="M64 12 L68 4 L74 12 Z" fill="#00205B"/><path d="M64 12 L68 4 L74 12" fill="none" stroke="#97999B" stroke-width="1.2"/><polygon points="60,20 56,12 62,10 58,6 65,10" fill="#97999B"/><polygon points="56,28 52,20 58,18" fill="#97999B"/><path d="M56 54 Q58 60 62 62 Q66 64 64 60 Q62 54 58 52 Z" fill="#fff" opacity="0.6"/></svg>`,
+
+    VGK:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 4 L92 20 L92 60 Q92 82 50 97 Q8 82 8 60 L8 20 Z" fill="#fff"/><path d="M50 8 L88 23 L88 60 Q88 80 50 93 Q12 80 12 60 L12 23 Z" fill="#B4975A"/><path d="M50 13 L84 27 L84 60 Q84 78 50 89 Q16 78 16 60 L16 27 Z" fill="#111111"/><path d="M50 20 Q38 20 30 30 Q24 38 24 50 L50 50 Z" fill="#B4975A"/><path d="M50 20 Q62 20 70 30 Q76 38 76 50 L50 50 Z" fill="#333F48"/><polygon points="50,16 46,24 54,24" fill="#B4975A"/><path d="M24 50 Q22 62 26 70 Q30 76 38 78 L50 80 L50 50 Z" fill="#B4975A"/><path d="M76 50 Q78 62 74 70 Q70 76 62 78 L50 80 L50 50 Z" fill="#333F48"/><polygon points="50,28 36,68 44,68 50,48 56,68 64,68" fill="#111111"/><polygon points="50,26 34,70 42,70 50,50 58,70 66,70" fill="none" stroke="#B4975A" stroke-width="2.5"/><line x1="50" y1="16" x2="50" y2="50" stroke="#B4975A" stroke-width="1.5" opacity="0.6"/><line x1="38" y1="22" x2="43" y2="42" stroke="#B4975A" stroke-width="1.2" opacity="0.5"/><line x1="62" y1="22" x2="57" y2="42" stroke="#fff" stroke-width="1" opacity="0.4"/><path d="M38 78 Q44 86 50 88 Q56 86 62 78 L50 80 Z" fill="#333F48"/></svg>`,
+
+    WSH:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="22,8 23.5,13 28.5,13 24.5,16.5 26,22 22,18.5 18,22 19.5,16.5 15.5,13 20.5,13" fill="#C8102E"/><polygon points="50,8 51.5,13 56.5,13 52.5,16.5 54,22 50,18.5 46,22 47.5,16.5 43.5,13 48.5,13" fill="#C8102E"/><polygon points="78,8 79.5,13 84.5,13 80.5,16.5 82,22 78,18.5 74,22 75.5,16.5 71.5,13 76.5,13" fill="#C8102E"/><text x="50" y="34" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="11" fill="#C8102E" font-style="italic" letter-spacing="1">WASHINGTON</text><text x="48" y="62" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="24" fill="#fff" font-style="italic">capitals</text><text x="50" y="61" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="24" fill="#041E42" font-style="italic">capitals</text><rect x="62" y="38" width="4" height="24" rx="2" fill="#fff"/><rect x="62.5" y="39" width="3" height="22" rx="1.5" fill="#041E42"/><path d="M63.5 62 Q64 68 70 69 Q74 69 74 67 Q74 65 70 65 Q67 65 65.5 62 Z" fill="#041E42"/><path d="M63.5 62 Q64 69 70 71 Q76 71 76 67 Q76 64 71 65" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="71" cy="71" rx="5.5" ry="3" fill="#C8102E"/></svg>`,
+
+    WPG:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#A8AAAD"/><circle cx="50" cy="50" r="45" fill="#041E42"/><circle cx="50" cy="50" r="35" fill="#fff"/><path d="M50 20 L52 30 L58 25 L54 34 L62 30 L57 38 L66 36 L60 44 L70 46 L62 50 L68 58 L59 55 L60 66 L52 60 L52 72 L50 64 L48 72 L48 60 L40 66 L41 55 L32 58 L38 50 L30 46 L40 44 L34 36 L43 38 L38 30 L46 34 L42 25 L48 30 Z" fill="#AC162C"/><rect x="47.5" y="22" width="5" height="40" rx="2.5" fill="#5B6770"/><polygon points="50,18 47,26 53,26" fill="#5B6770"/><polygon points="47.5,38 22,52 34,54 47.5,46" fill="#5B6770"/><polygon points="52.5,38 78,52 66,54 52.5,46" fill="#5B6770"/><polygon points="47.5,55 36,65 42,66 47.5,60" fill="#5B6770"/><polygon points="52.5,55 64,65 58,66 52.5,60" fill="#5B6770"/><ellipse cx="47" cy="63" rx="3.5" ry="4" fill="#3d4a52"/><ellipse cx="53" cy="63" rx="3.5" ry="4" fill="#3d4a52"/><ellipse cx="47" cy="63" rx="2" ry="2.5" fill="#6B7278" opacity="0.6"/><ellipse cx="53" cy="63" rx="2" ry="2.5" fill="#6B7278" opacity="0.6"/><ellipse cx="50" cy="30" rx="3" ry="5" fill="#2a3540" opacity="0.8"/><line x1="47.5" y1="42" x2="28" y2="52" stroke="#7a8a94" stroke-width="1" opacity="0.7"/><line x1="52.5" y1="42" x2="72" y2="52" stroke="#7a8a94" stroke-width="1" opacity="0.7"/></svg>`,
+        /* ── REMAINING (generic fallbacks until traced) ── */
+    ARI:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="${p}"/><path d="M32 78 L28 56 L20 40 L30 28 L36 38 L44 26 L50 34 L50 22 L56 34 L62 26 L70 38 L76 28 L82 40 L72 56 L68 78 L56 70 L50 74 L44 70 Z" fill="#E2D6B5"/><circle cx="40" cy="52" r="4" fill="${p}"/><circle cx="60" cy="52" r="4" fill="${p}"/></svg>`,
+    UTA:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="${p}"/><polygon points="50,12 82,72 18,72" fill="none" stroke="#69B3E7" stroke-width="7"/><polygon points="50,28 70,68 30,68" fill="#69B3E7" opacity="0.35"/><text x="50" y="90" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="14" fill="#69B3E7">UTAH</text></svg>`,
+    ANA:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="#1B1B1B"/><circle cx="50" cy="50" r="32" fill="#FC4C02"/><circle cx="50" cy="50" r="20" fill="#B9975B"/><circle cx="50" cy="50" r="10" fill="#1B1B1B"/></svg>`,
+    CGY:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="${p}"/><path d="M64 84 Q44 84 30 68 Q18 54 20 36 Q24 20 38 14 Q32 28 36 42 Q40 54 52 57 Q46 46 50 32 Q54 18 66 13 Q58 26 60 40 Q62 52 76 57 Q84 44 80 28 Q90 40 90 56 Q90 72 64 84Z" fill="#F1BE48"/></svg>`,
+    EDM:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#041E42"/><circle cx="50" cy="50" r="43" fill="#fff"/><circle cx="50" cy="50" r="37" fill="#041E42"/><circle cx="50" cy="50" r="31" fill="#fff"/><path d="M50 14 Q44 20 42 27 Q40 35 44 40 Q47 44 50 44 Q53 44 56 40 Q60 35 58 27 Q56 20 50 14Z" fill="#FF4C00"/><text x="50" y="72" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="19" fill="#041E42">OILERS</text></svg>`,
+    LAK:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M5 5 L95 5 L95 72 L50 98 L5 72 Z" fill="#333"/><path d="M9 9 L91 9 L91 70 L50 94 L9 70 Z" fill="#fff"/><path d="M13 13 L87 13 L87 68 L50 90 L13 68 Z" fill="#A2AAAD"/><path d="M17 17 L83 17 L83 66 L50 86 L17 66 Z" fill="#111"/><line x1="17" y1="57" x2="83" y2="57" stroke="#A2AAAD" stroke-width="3"/><text x="52" y="52" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="#555">LA</text><text x="50" y="50" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="#fff">LA</text><rect x="31" y="70" width="38" height="8" rx="2" fill="#A2AAAD"/><polygon points="35,70 38,60 41,70" fill="#A2AAAD"/><polygon points="47,70 50,58 53,70" fill="#A2AAAD"/><polygon points="59,70 62,60 65,70" fill="#A2AAAD"/><circle cx="50" cy="61" r="3" fill="#888"/><circle cx="38" cy="63" r="2" fill="#888"/><circle cx="62" cy="63" r="2" fill="#888"/></svg>`,
+    SEA:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M66 6 Q84 6 90 20 Q96 36 84 48 Q74 58 56 60 Q40 62 32 72 Q24 84 30 94 Q36 102 50 100 Q64 98 72 88 L66 80 Q60 90 50 90 Q40 90 36 84 Q32 76 38 68 Q46 60 62 58 Q80 54 88 42 Q96 28 86 16 Q76 4 62 4 Q48 4 38 12 Q28 20 26 32 L34 34 Q36 24 44 18 Q54 10 66 6Z" fill="#001628"/><path d="M62 10 Q78 10 84 22 Q90 34 80 44 Q70 54 54 56 Q38 58 30 68 Q22 82 28 92 Q32 98 46 96 Q58 96 66 88 L62 82 Q56 88 48 88 Q40 88 38 82 Q34 76 40 68 Q48 62 64 60 Q80 56 88 44 Q96 30 86 18 Q76 6 62 6 Q50 6 42 14 Q34 22 32 32 L38 34 Q40 26 46 20 Q54 12 62 10Z" fill="#5AC8D8"/><path d="M60 14 Q74 14 80 24 Q86 36 76 46 Q66 54 52 56 Q38 58 32 68 Q26 80 32 90 L38 86 Q34 78 40 70 Q48 64 62 62 Q78 58 86 46 Q94 32 84 20 Q74 10 60 10 Q50 10 43 16 Q36 22 34 30 L40 32 Q42 24 48 18 Q54 14 60 14Z" fill="#99D9D9"/><ellipse cx="54" cy="52" rx="5" ry="3.5" fill="#CE1126" transform="rotate(-15 54 52)"/></svg>`,
+    SJS:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="52,8 92,78 12,78" fill="none" stroke="#EA7200" stroke-width="5"/><polygon points="52,14 88,74 16,74" fill="none" stroke="#006D75" stroke-width="7"/><path d="M56 6 Q72 10 82 26 Q90 42 84 58 Q78 72 62 78 Q46 84 32 76 Q16 68 14 52 Q12 36 24 24 Q36 12 56 6Z" fill="#111"/><path d="M58 10 Q72 14 80 28 Q88 44 82 56 Q76 70 62 74 Q46 78 34 70 Q20 62 18 48 Q16 34 28 24 Q40 12 58 10Z" fill="#006D75"/><path d="M52 6 L60 2 Q66 6 58 12Z" fill="#111"/><path d="M20 62 Q26 70 32 66 Q36 62 32 56 L20 62Z" fill="#fff"/><line x1="26" y1="66" x2="12" y2="84" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="6" y1="82" x2="18" y2="82" stroke="#EA7200" stroke-width="5" stroke-linecap="round"/><line x1="38" y1="54" x2="80" y2="32" stroke="#EA7200" stroke-width="3" stroke-linecap="round"/></svg>`,
+  };
+  const svg = designs[code] || `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="16" fill="${p}"/><text x="50" y="60" text-anchor="middle" font-family="Arial Black,sans-serif" font-weight="900" font-size="28" fill="${s}">${code}</text></svg>`;
+  const uri = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  return `<img src="${uri}" width="${size}" height="${size}" style="object-fit:contain;flex-shrink:0;border-radius:${Math.round(size*.15)}px"/>`;
+}
+
+/* ══ HELPERS ══ */
+function ac(code){const t=NHL[code]||{p:'#d4a017'};const c=t.p;return(c==='#041E42'||c==='#001628'||c==='#111111')?'#d4a017':c;}
+function mu(str,sz=40){
+  const[away,home]=(str||'').split('@').map(s=>s.trim());
+  const at=NHL[away]||{p:'#555',name:''},ht=NHL[home]||{p:'#555',name:''};
+  return `<div class="mu">
+    <div class="mug">
+      <div style="display:flex;align-items:center;gap:8px">${logo(away,sz)}<div><div class="mn">${away}</div><div class="ms">${at.name}</div></div></div>
+      <div class="mat">@</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-direction:row-reverse">${logo(home,sz)}<div style="text-align:right"><div class="mn">${home}</div><div class="ms">${ht.name}</div></div></div>
+    </div>
+    <div class="mgb" style="background:linear-gradient(90deg,${at.p} 0%,${at.p} 48%,${ht.p} 52%,${ht.p} 100%)"></div>
+  </div>`;
+}
+function cm(pct,color){
+  const lbl=pct>=85?'Elite':pct>=75?'Strong':pct>=65?'Solid':'Moderate';
+  const tc=pct>=85?'#f0bc3a':pct>=75?'#00c8ff':'#f0f0f0';
+  return `<div class="cm"><div class="cmt"><div class="cmf" style="width:${pct}%;background:${color}"></div></div><div class="cmr"><span class="cml">Confidence</span><span class="cmv" style="color:${tc}">${lbl} · ${pct}%</span></div></div>`;
+}
+function p4(e,c,o,m){return `<div class="p4"><div class="ps"><div class="psv">${e}</div><div class="psl">Edge</div></div><div class="ps"><div class="psv w">${c}</div><div class="psl">Conf</div></div><div class="ps"><div class="psv w">${o}</div><div class="psl">Odds</div></div><div class="ps"><div class="psv">${m}</div><div class="psl">Model</div></div></div>`;}
+function rb(r){if(!r||r==='PENDING')return `<div class="rbg rbn">⏳ Pending</div>`;if(r==='WIN')return `<div class="rbg rbw">✓ WIN</div>`;if(r==='LOSS')return `<div class="rbg rbl">✗ LOSS</div>`;if(r==='PUSH')return `<div class="rbg rbp">— PUSH</div>`;return '';}
+function rbc(r){return r==='WIN'?'#22c55e':r==='LOSS'?'#ef4444':r==='PUSH'?'#f59e0b':'transparent';}
+function blurb(txt,color){return `<div class="pb2" style="border-left-color:${color}">${txt}</div>`;}
+
+/* ══════════════════════════════════════════
+   DATA BLOCK — Script rewrites this daily
+══════════════════════════════════════════ */
+const R={"date":"April 1, 2026","allTimeRecord":"112-97","allTimeWinPct":"53.6%","liveRecord":"142-138","gamesAnalyzed":3,"recordPlayCount":3,"strongLeanCount":3,"totalsNote":"SOG Prop Focus","recordLeanTotal":6,"topEdgePct":"+26.4%","totalsRecord":"175-135","totalsROI":"+7.8%","updatedDate":"2026-04-01","todayResults":{"wins":0,"losses":0,"pushes":0,"pending":6,"units":"—","roi":"—"},"liveScoreboard":[{"away":"STL","home":"LAK","awayScore":0,"homeScore":0,"status":"PRE","period":"TBD","hasPick":true,"pickName":"Trevor Moore Over 2.5 SOG","pickResult":"PENDING","pickTrack":"Trevor Moore Over 2.5 SOG · PENDING"},{"away":"ANA","home":"SJS","awayScore":0,"homeScore":0,"status":"PRE","period":"TBD","hasPick":true,"pickName":"Beckett Sennecke Over 2.5 SOG","pickResult":"PENDING","pickTrack":"Beckett Sennecke Over 2.5 SOG · PENDING"},{"away":"VAN","home":"COL","awayScore":0,"homeScore":0,"status":"PRE","period":"TBD","hasPick":true,"pickName":"Nazem Kadri Over 2.5 SOG","pickResult":"PENDING","pickTrack":"Nazem Kadri Over 2.5 SOG · PENDING"}],"summaryStats":{"allTime":"112-97","winRate":"53.6%","totalsROI":"+7.8%"},"propPerf":[{"icon":"🎯","name":"Totals","rec":"175-135","roi":"+7.8%","rc":"pos"},{"icon":"🏒","name":"SOG","rec":"334-293","roi":"+1.9%","rc":"neu"},{"icon":"💰","name":"ML","rec":"66-89","roi":"-18.7%","rc":"neg"},{"icon":"•","name":"Puckline","rec":"82-79","roi":"-2.8%","rc":"neg"}],"rollingForm":{"record":"142-138","days":[{"date":"03/23","pct":0.0,"wins":0,"losses":2},{"date":"03/24","pct":62.5,"wins":5,"losses":3},{"date":"03/25","pct":33.3,"wins":1,"losses":2},{"date":"03/26","pct":66.7,"wins":2,"losses":1},{"date":"03/27","pct":0.0,"wins":0,"losses":1},{"date":"03/29","pct":100.0,"wins":3,"losses":0},{"date":"03/30","pct":100.0,"wins":3,"losses":0},{"date":"03/31","pct":33.3,"wins":1,"losses":2}]},"modelIntel":[{"name":"Tier 1","star":true,"rec":"106-89","pct":"54.4%"},{"name":"Tier 2","star":false,"rec":"533-497","pct":"51.7%"},{"name":"Combined","star":false,"rec":"142-138","pct":"50.7%"}],"bestPlay":{"matchup":"ANA @ SJS","type":"SOG Prop","tier":"Tier 2","name":"Beckett Sennecke Over 2.5 SOG","edge":"+26.4%","confidence":"Strong","odds":"+115","modelProb":"73%","confBarPct":74,"marketImplied":"—","analysis":"Sennecke (ANA) faces Askarov (.886) = +9.0 MOD OVER signal for ANA shooters. Plus-odds (+115) on active ANA forward = maximum value. 72.9% model vs 46.5% implied = +26.4% edge - highest of the night. Askarov confirmed starter.","result":"PENDING","finalScore":null},"topEdges":[{"rank":1,"matchup":"ANA @ SJS","type":"SOG Prop","tier":"T2","name":"Beckett Sennecke Over 2.5 SOG","edge":"+26.4%","confidence":"Strong","odds":"+115","modelProb":"73%","confBarPct":74,"marketImplied":"—","analysis":"Sennecke (ANA) faces Askarov (.886) = +9.0 MOD OVER signal for ANA shooters. Plus-odds (+115) on active ANA forward = maximum value. 72.9% model vs 46.5% implied = +26.4% edge - highest of the night. Askarov confirmed starter.","result":"PENDING","finalScore":null},{"rank":2,"matchup":"STL @ LAK","type":"SOG Prop","tier":"T1","name":"Trevor Moore Over 2.5 SOG","edge":"+26.1%","confidence":"Strong","odds":"-105","modelProb":"77%","confBarPct":80,"marketImplied":"—","analysis":"Moore (LAK) faces Binnington (.873) = +18.0 ELITE OVER signal for LAK shooters. Near-even odds (-105) on an active forward. 77.4% model vs 51.2% implied = +26.1% edge. Binnington confirmed STL starter. Kuemper (LAK) unconfirmed - does not affect this pick.","result":"PENDING","finalScore":null},{"rank":3,"matchup":"ANA @ SJS","type":"SOG Prop","tier":"T1","name":"Collin Graf Over 1.5 SOG","edge":"+25.1%","confidence":"Strong","odds":"-115","modelProb":"79%","confBarPct":81,"marketImplied":"—","analysis":"Graf (ANA) faces Askarov (.886) = +9.0 MOD OVER signal for ANA shooters. Low line at 1.5 = high-floor play. 78.6% model vs 53.5% implied = +25.1% edge. Askarov confirmed. Independent edge from Sennecke pick.","result":"PENDING","finalScore":null}],"recordPlays":[{"tier":"T1","matchup":"STL @ LAK","type":"SOG Prop","name":"Trevor Moore Over 2.5 SOG","modelProb":"77%","edge":"+26.1%","confidence":"Strong","confLabel":"0/10","confBarPct":80,"odds":"-105","marketImplied":"—","analysis":"Moore (LAK) faces Binnington (.873) = +18.0 ELITE OVER signal for LAK shooters. Near-even odds (-105) on an active forward. 77.4% model vs 51.2% implied = +26.1% edge. Binnington confirmed STL starter. Kuemper (LAK) unconfirmed - does not affect this pick.","result":"PENDING","finalScore":null},{"tier":"T2","matchup":"ANA @ SJS","type":"SOG Prop","name":"Beckett Sennecke Over 2.5 SOG","modelProb":"73%","edge":"+26.4%","confidence":"Strong","confLabel":"0/10","confBarPct":74,"odds":"+115","marketImplied":"—","analysis":"Sennecke (ANA) faces Askarov (.886) = +9.0 MOD OVER signal for ANA shooters. Plus-odds (+115) on active ANA forward = maximum value. 72.9% model vs 46.5% implied = +26.4% edge - highest of the night. Askarov confirmed starter.","result":"PENDING","finalScore":null},{"tier":"T1","matchup":"ANA @ SJS","type":"SOG Prop","name":"Collin Graf Over 1.5 SOG","modelProb":"79%","edge":"+25.1%","confidence":"Strong","confLabel":"0/10","confBarPct":81,"odds":"-115","marketImplied":"—","analysis":"Graf (ANA) faces Askarov (.886) = +9.0 MOD OVER signal for ANA shooters. Low line at 1.5 = high-floor play. 78.6% model vs 53.5% implied = +25.1% edge. Askarov confirmed. Independent edge from Sennecke pick.","result":"PENDING","finalScore":null}],"recordReviewed":6,"recordApproved":3,"strongLeans":[{"tier":"T2","name":"Nazem Kadri Over 2.5 SOG","matchup":"VAN @ COL","model":"72.3%","modelProb":"72%","edge":"+21.0%","confidence":"Strong","confBarPct":73,"odds":"-105","marketImplied":"—","analysis":"Kadri (COL) faces Lankinen (.876) = +18.0 ELITE OVER for COL shooters. Near-even odds. Excluded by 3-play cap; 4th-strongest edge of the night.","result":"PENDING","finalScore":null},{"tier":"T2","name":"Martin Necas Over 2.5 SOG","matchup":"VAN @ COL","model":"73.8%","modelProb":"74%","edge":"+18.2%","confidence":"Strong","confBarPct":75,"odds":"-125","marketImplied":"—","analysis":"Necas (COL) faces Lankinen (.876) = +18.0 ELITE OVER for COL shooters. Same favorable matchup as Kadri. Borderline at 18.2% vs 18% threshold.","result":"PENDING","finalScore":null},{"tier":"T2","name":"Anze Kopitar Over 1.5 SOG","matchup":"STL @ LAK","model":"74.6%","modelProb":"75%","edge":"+18.0%","confidence":"Strong","confBarPct":76,"odds":"-130","marketImplied":"—","analysis":"Kopitar (LAK) faces Binnington (.873) = +18.0 ELITE OVER for LAK shooters. Low 1.5 line for elite center. At minimum 18% threshold. Short odds at -130 reduce EV vs Moore.","result":"PENDING","finalScore":null}],"leanCount":3,"sogReport":{"date":"April 1, 2026","totalProps":18,"avgEdge":"+15.9%","topEdge":"+26.4%","props":[{"rank":1,"player":"Beckett Sennecke","team":"ANA","matchup":"ANA @ SJS","line":"Over 2.5 SOG","edge":"+26.4%","modelProb":"72.9%","confBarPct":74,"odds":"+115","result":"PENDING","analysis":""},{"rank":2,"player":"Trevor Moore","team":"LAK","matchup":"STL @ LAK","line":"Over 2.5 SOG","edge":"+26.1%","modelProb":"77.4%","confBarPct":80,"odds":"-105","result":"PENDING","analysis":""},{"rank":3,"player":"Collin Graf","team":"ANA","matchup":"ANA @ SJS","line":"Over 1.5 SOG","edge":"+25.1%","modelProb":"78.6%","confBarPct":81,"odds":"-115","result":"PENDING","analysis":""},{"rank":4,"player":"Nazem Kadri","team":"COL","matchup":"VAN @ COL","line":"Over 2.5 SOG","edge":"+21.0%","modelProb":"72.3%","confBarPct":73,"odds":"-105","result":"PENDING","analysis":""},{"rank":5,"player":"Martin Necas","team":"COL","matchup":"VAN @ COL","line":"Over 2.5 SOG","edge":"+18.2%","modelProb":"73.8%","confBarPct":75,"odds":"-125","result":"PENDING","analysis":""},{"rank":6,"player":"Anze Kopitar","team":"LAK","matchup":"STL @ LAK","line":"Over 1.5 SOG","edge":"+18.0%","modelProb":"74.6%","confBarPct":76,"odds":"-130","result":"PENDING","analysis":""},{"rank":7,"player":"Adrian Kempe","team":"LAK","matchup":"STL @ LAK","line":"Over 2.5 SOG","edge":"+18.1%","modelProb":"70.5%","confBarPct":71,"odds":"-110","result":"PENDING","analysis":""},{"rank":8,"player":"Mason McTavish","team":"ANA","matchup":"ANA @ SJS","line":"Over 1.5 SOG","edge":"+16.3%","modelProb":"70.8%","confBarPct":71,"odds":"-120","result":"PENDING","analysis":""},{"rank":9,"player":"Leo Carlsson","team":"ANA","matchup":"STL @ LAK","line":"Over 1.5 SOG","edge":"+15.5%","modelProb":"72.0%","confBarPct":73,"odds":"-130","result":"PENDING","analysis":""},{"rank":10,"player":"J.T. Compher","team":"COL","matchup":"VAN @ COL","line":"Over 1.5 SOG","edge":"+14.5%","modelProb":"71.0%","confBarPct":71,"odds":"-130","result":"PENDING","analysis":""},{"rank":11,"player":"Mikael Granlund","team":"COL","matchup":"VAN @ COL","line":"Over 1.5 SOG","edge":"+14.1%","modelProb":"68.2%","confBarPct":68,"odds":"-118","result":"PENDING","analysis":""},{"rank":12,"player":"Kevin Fiala","team":"LAK","matchup":"STL @ LAK","line":"Over 1.5 SOG","edge":"+15.8%","modelProb":"73.2%","confBarPct":74,"odds":"-135","result":"PENDING","analysis":""},{"rank":13,"player":"William Eklund","team":"SJS","matchup":"ANA @ SJS","line":"Over 1.5 SOG","edge":"+11.4%","modelProb":"65.5%","confBarPct":66,"odds":"-118","result":"PENDING","analysis":""},{"rank":14,"player":"Macklin Celebrini","team":"SJS","matchup":"ANA @ SJS","line":"Over 1.5 SOG","edge":"+11.8%","modelProb":"67.4%","confBarPct":67,"odds":"-125","result":"PENDING","analysis":""},{"rank":15,"player":"Robert Thomas","team":"STL","matchup":"STL @ LAK","line":"Over 1.5 SOG","edge":"+10.5%","modelProb":"65.0%","confBarPct":65,"odds":"-120","result":"PENDING","analysis":""},{"rank":16,"player":"Pavel Buchnevich","team":"STL","matchup":"STL @ LAK","line":"Over 1.5 SOG","edge":"+10.3%","modelProb":"63.8%","confBarPct":64,"odds":"-115","result":"PENDING","analysis":""},{"rank":17,"player":"Elias Pettersson","team":"VAN","matchup":"VAN @ COL","line":"Over 2.5 SOG","edge":"+8.0%","modelProb":"60.4%","confBarPct":60,"odds":"-110","result":"PENDING","analysis":""},{"rank":18,"player":"Brock Boeser","team":"VAN","matchup":"VAN @ COL","line":"Over 1.5 SOG","edge":"+5.8%","modelProb":"65.0%","confBarPct":65,"odds":"-145","result":"PENDING","analysis":""}]}};
+</script>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo"><div class="lb">SC</div><div class="ln">SIMCOACH</div></div>
+  <div class="hr"><div class="lv">LIVE</div><div class="rb" id="hdr-rec"></div></div>
+</div>
+
+<!-- SCOREBOARD -->
+<div class="sb">
+  <div class="sbh">
+    <div class="sbt"><div class="sbd"></div>Tonight's Slate</div>
+    <div style="font-size:10px;color:var(--td)" id="sbsum"></div>
+  </div>
+  <div class="sbs" id="sbscroll"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hi">🏒</div>
+  <h1>The Ice Report</h1>
+  <div class="hs">SimCoach NHL · AI-Powered Analysis</div>
+  <div class="hd" id="hd"></div>
+  <div class="hr2" id="hr2"></div>
+  <div class="bgs" id="bgs"></div>
+  <button class="sbtn" onclick="doShare()">📤 Share Report</button>
+</div>
+
+<!-- TILES -->
+<div class="tiles">
+  <div class="tile"><div class="tv w" id="t1"></div><div class="tl">Record + Lean</div></div>
+  <div class="tile"><div class="tv" id="t2"></div><div class="tl">Top Edge</div></div>
+  <div class="tile"><div class="tv w" id="t3"></div><div class="tl">Totals Record</div></div>
+  <div class="tile"><div class="tv" id="t4"></div><div class="tl">Totals ROI</div></div>
+</div>
+
+<!-- TODAY'S RESULTS -->
+<div class="sec" style="padding-bottom:0">
+  <div class="st" style="font-size:16px;margin-bottom:10px">Today's Results</div>
+  <div class="pnl"><div class="pnlr" id="pnlr"></div></div>
+  <div class="rstrip" id="rstrip"></div>
+</div>
+
+<!-- SEASON PERFORMANCE -->
+<div class="sec">
+  <div class="st">Season Performance</div>
+  <div class="dc"><div class="sr2">
+    <div class="sc2"><div class="sv" id="sat"></div><div class="sl">All-Time</div></div>
+    <div class="sc2"><div class="sv" style="color:var(--gn)" id="swr"></div><div class="sl">Win Rate</div></div>
+    <div class="sc2"><div class="sv" style="color:var(--gl)" id="sroi"></div><div class="sl">Totals ROI</div></div>
+  </div><div class="upd" id="upd"></div></div>
+  <div class="dc"><div class="dch">Prop Type Performance</div><table class="pt2" id="proptbl"></table></div>
+</div>
+
+<!-- CHART -->
+<div class="sec">
+  <div class="st">14-Day Rolling Form</div>
+  <div class="dc"><div class="co">
+    <div class="ct">
+      <div class="ctl"><span class="ctd"></span>NHL</div>
+      <div class="ctr" id="crec"></div>
+    </div>
+    <div style="position:relative;width:100%;height:190px"><canvas id="chart"></canvas></div>
+    <div class="cleg">
+      <div class="cl"><div class="cs" style="background:#22c55e"></div>≥55%</div>
+      <div class="cl"><div class="cs" style="background:#d4a017"></div>45–54%</div>
+      <div class="cl"><div class="cs" style="background:#ef4444"></div>&lt;45%</div>
+    </div>
+  </div></div>
+</div>
+
+<!-- MODEL INTEL -->
+<div class="sec">
+  <div class="st">Model Intelligence</div>
+  <div class="dc"><div class="dch">NHL Tier Breakdown</div><table class="mit" id="mitbl"></table></div>
+</div>
+
+
+<!-- BEST PLAY -->
+<div class="sec"><div class="st">Best Play Today</div>
+  <div class="pc ft" id="bp"></div>
+  <!-- Personalized Recommendation Callout -->
+  <div id="bestbetrec"></div>
+</div>
+
+<!-- TOP 3 EDGES -->
+<div class="sec"><div class="st">Top 3 Edges</div><div id="edges"></div></div>
+
+<!-- DYNAMIC PLAYER/TEAM COMPARISON WIDGETS -->
+<div class="sec">
+  <div class="st">Player/Team Comparison</div>
+  <div id="compare-widgets" class="swipe-section"></div>
+</div>
+
+<!-- SELECTIONS -->
+<div class="sec">
+  <div class="st">Today's Selections</div>
+  <input class="fi" id="filter" type="text" placeholder="Filter picks by team..." oninput="filterAll(this.value)"/>
+  <div class="st" style="font-size:15px;margin-bottom:10px">Record Plays — Analyst Approved</div>
+  <div class="ttabs">
+    <div class="tt ac" onclick="setTier('all',this)">ALL</div>
+    <div class="tt" onclick="setTier('T1',this)">T1</div>
+    <div class="tt" onclick="setTier('T2',this)">T2</div>
+    <div class="tt" onclick="setTier('WIN',this)">✓ WIN</div>
+    <div class="tt" onclick="setTier('LOSS',this)">✗ LOSS</div>
+  </div>
+  <div class="rg"><div class="rgh"><span>NHL — <span id="rgc"></span> Record Plays</span><span class="rgm" id="rgm"></span></div><div id="reclist"></div></div>
+  <div class="lb2"><div class="lbt">Strong Leans — Not Recorded</div><div class="lbd">These plays show model edge but did not meet record-play threshold. Results do NOT count toward the all-time record.</div></div>
+  <div class="lgh"><span>Tier 2 Strong Leans (<span id="lc"></span> plays)</span><span class="lgm">Secondary tier · Not on record card</span></div>
+  <div id="leans"></div>
+</div>
+
+<button class="fab" onclick="openSOG()">🏒 SOG Report</button>
+<div class="bnav"><div class="ni ac"><span style="font-size:18px">🏒</span><span>Ice Report <span class="nbg" id="nbg"></span></span></div></div>
+
+<!-- SOG MODAL -->
+<div class="mo" id="sogmo">
+  <div class="mi2">
+    <div class="mh">
+      <div><div class="mt">🏒 SOG Report</div><div class="msb" id="mogsub"></div></div>
+      <button class="mc" onclick="closeSOG()">✕ Close</button>
+    </div>
+    <div class="mb">
+      <div class="sum" id="sogsum"></div>
+      <input class="sf" id="sogf" type="text" placeholder="Search player or matchup..." oninput="renderSOG(this.value)"/>
+      <div id="soglist"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* ══ RENDER ══ */
+document.getElementById('hdr-rec').textContent=R.liveRecord;
+document.getElementById('hd').textContent=R.date;
+document.getElementById('hr2').textContent=R.allTimeRecord+' all-time · '+R.allTimeWinPct;
+document.getElementById('bgs').innerHTML=`<span class="bg bo">${R.gamesAnalyzed} Games Analyzed</span><span class="bg bo">${R.recordPlayCount} Record Plays · ${R.strongLeanCount} Strong Leans</span><span class="bg bf">${R.totalsNote}</span>`;
+document.getElementById('t1').textContent=R.recordLeanTotal;
+document.getElementById('t2').textContent=R.topEdgePct;
+document.getElementById('t3').textContent=R.totalsRecord;
+document.getElementById('t4').textContent=R.totalsROI;
+
+/* SCOREBOARD */
+const sbscroll=document.getElementById('sbscroll');
+let finc=0,livc=0;
+R.liveScoreboard.forEach(g=>{
+  if(g.status==='FINAL')finc++;if(g.status==='LIVE')livc++;
+  const at=NHL[g.away]||{p:'#555'},ht=NHL[g.home]||{p:'#555'};
+  const aw=g.awayScore>g.homeScore,hw=g.homeScore>g.awayScore;
+  let sc='',st='';
+  if(g.status==='LIVE'){sc='lv';st='● LIVE · '+g.period;}
+  else if(g.status==='FINAL'){sc='fn';st='FINAL';}
+  else{sc='pr';st=g.period;}
+  const tClass=g.pickResult==='WIN'?'tw':g.pickResult==='LOSS'?'tl':'tn';
+  const tile=document.createElement('div');
+  tile.className='sg'+(g.hasPick?' hp':'')+(g.status==='FINAL'?' fin':'');
+  tile.innerHTML=`${g.hasPick?'<div class="pb">PICK</div>':''}
+    <div class="ss ${sc}">${st}</div>
+    <div style="height:2px;border-radius:2px;background:linear-gradient(90deg,${at.p},${ht.p});margin-bottom:8px"></div>
+    <div class="str">
+      <div class="sr"><div class="si">${logo(g.away,22)}<span style="font-size:12px;font-weight:800">${g.away}</span></div><span class="sc ${aw?'w':'l'}">${g.status==='PRE'?'—':g.awayScore}</span></div>
+      <div class="sr"><div class="si">${logo(g.home,22)}<span style="font-size:12px;font-weight:800">${g.home}</span></div><span class="sc ${hw?'w':'l'}">${g.status==='PRE'?'—':g.homeScore}</span></div>
+    </div>
+    ${g.hasPick&&g.pickTrack?`<div class="pt ${tClass}">${g.pickTrack}</div>`:''}`;
+  sbscroll.appendChild(tile);
+});
+document.getElementById('sbsum').textContent=livc+' live · '+finc+' final';
+
+/* P&L */
+const tr=R.todayResults;
+document.getElementById('pnlr').innerHTML=`
+  <div class="pnlc"><div class="pnlv" style="color:#22c55e">${tr.wins}</div><div class="pnll">Wins</div></div>
+  <div class="pnlc"><div class="pnlv" style="color:#ef4444">${tr.losses}</div><div class="pnll">Losses</div></div>
+  <div class="pnlc"><div class="pnlv" style="color:#f0bc3a">${tr.units}</div><div class="pnll">Units</div></div>
+  <div class="pnlc"><div class="pnlv" style="color:#00c8ff">${tr.roi}</div><div class="pnll">Day ROI</div></div>`;
+
+/* RESULT CHIPS */
+const strip=document.getElementById('rstrip');
+[...R.recordPlays,...R.strongLeans].forEach(p=>{
+  const r=p.result||'PENDING';
+  const cls=r==='WIN'?'rw':r==='LOSS'?'rl':r==='PUSH'?'rp':'rn';
+  const icon=r==='WIN'?'✓':r==='LOSS'?'✗':r==='PUSH'?'—':'⏳';
+  const ic=r==='WIN'?'#22c55e':r==='LOSS'?'#ef4444':r==='PUSH'?'#f59e0b':'#666';
+  const[away,home]=(p.matchup||'').split('@').map(s=>s.trim());
+  const short=p.name.length>16?p.name.slice(0,15)+'…':p.name;
+  strip.innerHTML+=`<div class="rc ${cls}">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
+      <div style="display:flex;align-items:center;gap:4px">${logo(away,20)}<span style="font-size:10px;font-weight:800;color:var(--td)">${away}</span><span style="font-size:9px;color:var(--td)">@</span>${logo(home,20)}<span style="font-size:10px;font-weight:800;color:var(--td)">${home}</span></div>
+      <span style="font-size:16px;font-weight:900;color:${ic}">${icon}</span>
+    </div>
+    <div style="font-size:11px;font-weight:800;color:${ic};line-height:1.3">${short}</div>
+    <div style="font-size:10px;color:var(--td);margin-top:2px">${p.odds} · ${r}</div>
+  </div>`;
+});
+
+/* SEASON */
+document.getElementById('sat').textContent=R.summaryStats.allTime;
+document.getElementById('swr').textContent=R.summaryStats.winRate;
+document.getElementById('sroi').textContent=R.summaryStats.totalsROI;
+document.getElementById('upd').textContent='Updated: '+R.updatedDate;
+R.propPerf.forEach(p=>{document.getElementById('proptbl').innerHTML+=`<tr><td><span style="margin-right:6px">${p.icon}</span>${p.name}</td><td class="prec">${p.rec}</td><td class="proi ${p.rc}">${p.roi}</td></tr>`;});
+
+/* CHART */
+document.getElementById('crec').textContent=R.rollingForm.record;
+const days=R.rollingForm.days;
+const bclr=days.map(d=>d.pct>=55?'#22c55e':d.pct>=45?'#d4a017':'#ef4444');
+new Chart(document.getElementById('chart'),{type:'bar',data:{labels:days.map(d=>d.date),datasets:[{data:days.map(d=>d.pct||0.8),backgroundColor:bclr,borderColor:bclr.map(c=>c),borderWidth:1,borderRadius:5,borderSkipped:false,barPercentage:.55,categoryPercentage:.8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a1a1a',borderColor:'#2a2a2e',borderWidth:1,titleColor:'#f0f0f0',bodyColor:'#999',padding:10,callbacks:{title:c=>c[0].label,label:c=>{const d=days[c.dataIndex];return ` ${d.pct}%  ·  ${d.wins}W-${d.losses}L`;}}}},scales:{x:{grid:{display:false},border:{display:false},ticks:{color:'#666',font:{size:11},maxRotation:0,autoSkip:false}},y:{min:0,max:115,grid:{color:c=>c.tick.value===55?'rgba(255,255,255,.2)':'rgba(255,255,255,.04)',lineWidth:c=>c.tick.value===55?1.5:1,drawTicks:false},border:{dash:[4,4],display:false},ticks:{color:'#666',font:{size:11},stepSize:25,callback:v=>v<=100?v+'%':''}}}},plugins:[{afterDraw(c){const{ctx,scales:{x,y}}=c;const y55=y.getPixelForValue(55);ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x.left,y55);ctx.lineTo(x.right,y55);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#666';ctx.font='500 10px sans-serif';ctx.textAlign='left';ctx.fillText('55%',x.right+4,y55+4);ctx.restore();c.getDatasetMeta(0).data.forEach((bar,i)=>{const d=days[i];if(!d.pct)return;ctx.save();ctx.fillStyle='#ddd';ctx.font='700 10px sans-serif';ctx.textAlign='center';ctx.fillText(d.pct+'%',bar.x,bar.y-6);ctx.restore();});}}]});
+
+/* MODEL INTEL */
+R.modelIntel.forEach(m=>{document.getElementById('mitbl').innerHTML+=`<tr><td>${m.star?'<span style="color:#d4a017">★ </span>':''}${m.name}</td><td class="mir">${m.rec}</td><td class="mip">${m.pct}</td></tr>`;});
+
+
+/* BEST PLAY */
+const bp=R.bestPlay;const bpac=ac((bp.matchup||'').split('@')[1]?.trim()||'');
+document.getElementById('bp').innerHTML=`<div style="height:3px;background:${rbc(bp.result)};margin:-14px -14px 12px;opacity:${bp.result&&bp.result!=='PENDING'?1:0}"></div>${mu(bp.matchup,38)}${rb(bp.result)}${bp.finalScore?`<div style="font-size:11px;color:var(--td);margin-bottom:10px">Final: ${bp.finalScore}</div>`:''}<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="background:${bpac}22;border:1px solid ${bpac}55;color:${bpac};border-radius:20px;padding:4px 11px;font-size:11px;font-weight:700">${bp.matchup} · ${bp.type} · ${bp.tier}</span></div><div class="pn">${bp.name}</div>${p4(bp.edge,bp.confidence,bp.odds,bp.modelProb)}<div class="pm">Model: ${bp.modelProb} vs Market Implied: ${bp.marketImplied}</div>${cm(bp.confBarPct,bpac)}${blurb(bp.analysis,bpac)}`;
+
+// --- Personalized Betting/Edge Recommendation ---
+document.getElementById('bestbetrec').innerHTML = `
+  <div style="margin:18px 0 0 0;padding:16px 14px;background:linear-gradient(90deg,${bpac}22,#222 80%);border-radius:14px;border:1.5px solid ${bpac}55;box-shadow:0 2px 12px 0 ${bpac}22;display:flex;align-items:center;gap:16px">
+    <div style="font-size:28px;line-height:1.1">🔥</div>
+    <div style="flex:1">
+      <div style="font-size:13px;font-weight:800;color:${bpac}">Best Bet Recommendation</div>
+      <div style="font-size:15px;font-weight:900;margin:2px 0 4px 0">${bp.name}</div>
+      <div style="font-size:12px;color:var(--td);margin-bottom:4px">${bp.matchup} · ${bp.type} · <span style="color:${bpac}">${bp.edge} edge</span></div>
+      <div style="font-size:12px;color:var(--gn);font-weight:700">Confidence: ${bp.confidence} (${bp.confBarPct}%)</div>
+      <div style="font-size:12px;color:var(--tm);margin-top:4px">${bp.analysis.split('.').slice(0,2).join('.')}.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+      <span style="background:${bpac};color:#000;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:900;box-shadow:0 1px 4px 0 ${bpac}33">BEST BET</span>
+      <span style="font-size:11px;color:${bpac};font-weight:700">${bp.odds}</span>
+    </div>
+  </div>
+`;
+
+// --- Dynamic Player/Team Comparison Widgets ---
+function renderComparisonWidgets() {
+  const container = document.getElementById('compare-widgets');
+  container.innerHTML = '';
+  // Example: Compare top 2 edges (player focus)
+  const comps = R.topEdges.slice(0,2);
+  comps.forEach((e,i) => {
+    const [away,home] = (e.matchup||'').split('@').map(s=>s.trim());
+    const team = NHL[e.name.split(' ').slice(-1)[0]] ? e.name.split(' ').slice(-1)[0] : e.matchup.split('@')[1]?.trim();
+    const color = ac(home);
+    // Radar chart data (mocked for demo)
+    const advStats = [
+      {label:'xG',val:Math.round(60+Math.random()*30)},
+      {label:'Corsi',val:Math.round(45+Math.random()*40)},
+      {label:'Zone Starts',val:Math.round(40+Math.random()*40)},
+      {label:'SOG',val:parseInt(e.modelProb)},
+      {label:'Edge',val:parseInt(e.edge)||0}
+    ];
+    const chartId = `radar${i}`;
+    container.innerHTML += `
+      <div class="swipe-card" style="background:var(--sf);border:1.5px solid ${color}55;box-shadow:0 2px 12px 0 ${color}11">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+          ${logo(home,36)}
+          <div style="flex:1">
+            <div style="font-size:15px;font-weight:900;color:${color}">${e.name}</div>
+            <div style="font-size:12px;color:var(--td)">${e.matchup} · ${e.type}</div>
+          </div>
+          <div style="font-size:13px;font-weight:800;color:${color}">${e.edge} edge</div>
+        </div>
+        <canvas id="${chartId}" width="180" height="120" style="max-width:100%;margin-bottom:8px"></canvas>
+        <div style="display:flex;gap:10px;justify-content:center;font-size:11px;color:var(--td)">
+          <div>Rolling Form: <span style="color:${color};font-weight:700">${e.modelProb}</span></div>
+          <div>Confidence: <span style="color:${color};font-weight:700">${e.confidence}</span></div>
+        </div>
+      </div>
+    `;
+    setTimeout(()=>{
+      new Chart(document.getElementById(chartId),{
+        type:'radar',
+        data:{
+          labels:advStats.map(s=>s.label),
+          datasets:[{
+            label:e.name,
+            data:advStats.map(s=>s.val),
+            backgroundColor:color+'33',
+            borderColor:color,
+            borderWidth:2,
+            pointBackgroundColor:color
+          }]
+        },
+        options:{responsive:false,plugins:{legend:{display:false}},scales:{r:{angleLines:{color:'#333'},grid:{color:'#222'},pointLabels:{color:'#ccc',font:{size:11}},min:0,max:100,ticks:{display:false}}}}
+      });
+    },100);
+  });
+}
+renderComparisonWidgets();
+
+// --- Mobile swipe navigation for sections ---
+function enableSwipeScroll() {
+  document.querySelectorAll('.swipe-section').forEach(sec => {
+    let startX = 0, scrollLeft = 0, isDown = false;
+    sec.addEventListener('touchstart', e => {
+      isDown = true;
+      startX = e.touches[0].pageX - sec.offsetLeft;
+      scrollLeft = sec.scrollLeft;
+    });
+    sec.addEventListener('touchmove', e => {
+      if (!isDown) return;
+      const x = e.touches[0].pageX - sec.offsetLeft;
+      sec.scrollLeft = scrollLeft - (x - startX);
+    });
+    sec.addEventListener('touchend', () => { isDown = false; });
+    sec.addEventListener('touchcancel', () => { isDown = false; });
+  });
+}
+enableSwipeScroll();
+
+/* TOP EDGES */
+R.topEdges.forEach(e=>{
+  const eac=ac((e.matchup||'').split('@')[1]?.trim()||'');
+  document.getElementById('edges').innerHTML+=`<div class="pc" style="box-shadow:0 2px 12px 0 ${eac}11">
+    <div style="height:3px;background:${rbc(e.result)};margin:-14px -14px 12px;opacity:${e.result&&e.result!=='PENDING'?1:0}"></div>
+    ${mu(e.matchup,30)}${rb(e.result)}
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+      <div style="display:flex;align-items:center;flex:1">
+        <div style="width:26px;height:26px;background:var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#000">${e.rank}</div>
+        <div style="font-size:15px;font-weight:800;margin-left:8px;flex:1">${e.name}</div>
+      </div>
+      <div style="color:var(--gl);font-weight:800;font-size:15px">${e.edge}</div>
+    </div>
+    <div style="font-size:11px;color:var(--td);margin-left:34px;margin-bottom:10px">${e.matchup} · ${e.type} · ${e.tier}</div>
+    ${p4(e.edge,e.confidence,e.odds,e.modelProb)}
+    <div class="pm">Model: ${e.modelProb} vs Market: ${e.marketImplied}</div>
+    ${cm(e.confBarPct,eac)}
+    ${blurb(e.analysis,eac)}
+  </div>`;
+});
+
+/* RECORD PLAYS */
+let atier='all';
+document.getElementById('rgm').textContent=R.recordReviewed+' reviewed · '+R.recordApproved+' approved';
+document.getElementById('nbg').textContent=R.recordApproved;
+
+function renderRec(tier,filter){
+  const list=document.getElementById('reclist');list.innerHTML='';let n=0;
+  R.recordPlays.forEach(p=>{
+    const tm=tier==='all'||(tier==='WIN'&&p.result==='WIN')||(tier==='LOSS'&&p.result==='LOSS')||p.tier===tier;
+    if(!tm)return;
+    const q=filter.toLowerCase();
+    if(filter&&!p.matchup.toLowerCase().includes(q)&&!p.name.toLowerCase().includes(q))return;
+    n++;const rac=ac((p.matchup||'').split('@')[1]?.trim()||'');
+    list.innerHTML+=`<div class="rp"><div style="height:3px;background:${rbc(p.result)};margin:-14px -14px 10px;opacity:${p.result&&p.result!=='PENDING'?1:0}"></div>${mu(p.matchup,26)}${rb(p.result)}${p.finalScore?`<div style="font-size:11px;color:var(--td);margin-bottom:8px">Final: ${p.finalScore}</div>`:''}<div class="rph"><span class="tb ${p.tier==='T1'?'t1':'t2'}">${p.tier}</span><span class="rpn">${p.name}</span><span class="pl">PLAY ▸</span></div><div class="rps">PLAY · Model: ${p.modelProb} · Edge: ${p.edge} · Conf: ${p.confLabel}</div>${cm(p.confBarPct,rac)}${p4(p.edge,p.confidence,p.odds,p.modelProb)}<div class="pm">Model: ${p.modelProb} vs Market: ${p.marketImplied}</div>${blurb(p.analysis,rac)}</div>`;
+  });
+  document.getElementById('rgc').textContent=n;
+}
+renderRec('all','');
+
+function setTier(t,e){atier=t;document.querySelectorAll('.tt').forEach(x=>x.classList.remove('ac'));e.classList.add('ac');renderRec(t,document.getElementById('filter').value);}
+function filterAll(v){renderRec(atier,v);renderLeans(v);}
+
+/* STRONG LEANS */
+document.getElementById('lc').textContent=R.leanCount;
+function renderLeans(filter){
+  const list=document.getElementById('leans');list.innerHTML='';
+  R.strongLeans.forEach((l,i)=>{
+    if(filter&&!l.name.toLowerCase().includes(filter.toLowerCase()))return;
+    const last=i===R.strongLeans.length-1;
+    const lac=ac((l.matchup||'').split('@')[1]?.trim()||'');
+    list.innerHTML+=`<div class="li"${last?' style="border-radius:0 0 12px 12px"':''}>
+      <div style="height:3px;background:${rbc(l.result)};margin:-14px -14px 10px;opacity:${l.result&&l.result!=='PENDING'?1:0}"></div>
+      ${mu(l.matchup,24)}${rb(l.result)}${l.finalScore?`<div style="font-size:11px;color:var(--td);margin-bottom:8px">Final: ${l.finalScore}</div>`:''}
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px"><div><span class="tb t2" style="margin-right:6px">${l.tier}</span><span style="font-size:14px;font-weight:800">${l.name}</span></div><span style="font-size:11px;font-weight:700;color:var(--gd)">LEAN ▸</span></div>
+      <div style="font-size:11px;color:var(--td);margin-bottom:8px">Model: ${l.model} · Edge: ${l.edge}</div>
+      ${p4(l.edge,l.confidence,l.odds,l.modelProb)}<div class="pm">Model: ${l.model} vs Market: ${l.marketImplied}</div>${cm(l.confBarPct,lac)}${blurb(l.analysis,lac)}<div class="nr">Not recorded toward all-time record</div>
+    </div>`;
+  });
+}
+renderLeans('');
+
+/* SOG MODAL */
+function openSOG(){
+  document.getElementById('sogmo').classList.add('op');
+  document.body.style.overflow='hidden';
+  const s=R.sogReport;
+  document.getElementById('mogsub').textContent='SimCoach NHL · '+s.date+' · Top '+s.totalProps+' SOG Props';
+  document.getElementById('sogsum').innerHTML=`<div class="sumc"><div class="sumv">${s.totalProps}</div><div class="suml">Props Ranked</div></div><div class="sumc"><div class="sumv">${s.avgEdge}</div><div class="suml">Avg Edge</div></div><div class="sumc"><div class="sumv">${s.topEdge}</div><div class="suml">Top Edge</div></div>`;
+  renderSOG('');
+}
+function closeSOG(){document.getElementById('sogmo').classList.remove('op');document.body.style.overflow='';}
+function renderSOG(filter){
+  const list=document.getElementById('soglist');list.innerHTML='';
+  R.sogReport.props.forEach(p=>{
+    const q=filter.toLowerCase();
+    if(filter&&!p.player.toLowerCase().includes(q)&&!p.matchup.toLowerCase().includes(q))return;
+    const top=p.rank<=3;const t=NHL[p.team]||{p:'#d4a017',name:p.team};
+    const sac=t.p==='#041E42'||t.p==='#001628'||t.p==='#111111'?'#d4a017':t.p;
+    const tl=p.rank<=3?'Elite':p.rank<=10?'Strong':'Value';
+    const tc=p.rank<=3?'#f0bc3a':p.rank<=10?'#00c8ff':'#999';
+    list.innerHTML+=`<div class="sk"><div style="height:3px;background:${rbc(p.result)};opacity:${p.result&&p.result!=='PENDING'?1:0}"></div><div class="ska" style="background:linear-gradient(90deg,${sac},${sac}44)"></div><div class="skb"><div class="sko">${logo(p.team,38)? `<div class="skr${top?' top3':''}" style="color:${top?'#000':sac};background:${top?sac:'transparent'};border-color:${sac}">${p.rank}</div>${logo(p.team,38)}<div style="flex:1"><div class="skn">${p.player}</div><div class="skt" style="color:${sac}">${t.name}</div></div><div><div class="ske" style="color:${sac}">${p.edge}</div><div style="font-size:9px;color:var(--td);text-align:right">edge</div></div>` : ''}</div>${rb(p.result)}<div style="font-size:11px;color:var(--td);margin-bottom:8px">${p.matchup}</div><div class="skl" style="color:${sac};border-color:${sac}55;background:${sac}15">${p.line}</div><div class="ss2"><div class="ss2c"><div class="ss2v">${p.edge}</div><div class="ss2l">Edge</div></div><div class="ss2c"><div class="ss2v w">${p.odds}</div><div class="ss2l">Odds</div></div><div class="ss2c"><div class="ss2v">${p.modelProb}</div><div class="ss2l">Model</div></div><div class="ss2c"><div class="ss2v" style="color:${tc}">${tl}</div><div class="ss2l">Tier</div></div></div><div class="scw"><div style="height:100%;border-radius:3px;width:${p.confBarPct}%;background:${sac}"></div></div><div style="border-left:3px solid ${sac};border-radius:0 6px 6px 0;padding:8px 10px;font-size:11px;color:var(--tm);line-height:1.55;background:var(--sf2)">${p.analysis}</div></div></div>`;
+  });
+}
+
+function doShare(){if(navigator.share)navigator.share({title:'The Ice Report',text:'SimCoach NHL · '+R.date,url:window.location.href});else{navigator.clipboard&&navigator.clipboard.writeText(window.location.href);alert('Link copied!');}}
+</script>
+</body>
+</html>
